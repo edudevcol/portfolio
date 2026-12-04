@@ -1,6 +1,12 @@
 {
   "redirects": [
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "edudev-portfolio.vercel.app" }],
+      "destination": "https://portfolio.edudev.biz/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "edudev-portfolio.vercel.app" }],
       "destination": "https://portfolio.edudev.biz/:path*",
