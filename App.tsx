@@ -25,9 +25,8 @@ function App() {
         <Navbar />
         
         <main>
-          <FadeInSection>
-              <Hero />
-          </FadeInSection>
+          {/* La portada va sin animación de entrada: es lo primero que se pinta (y lo que mide Google). */}
+          <Hero />
 
           
           <FadeInSection delay="0.2s">

@@ -32,6 +32,7 @@ export const Icons = {
 // --- PROFILE INFO ---
 export const PROFILE = {
   name: "Eduardo Navarro",
+  fullName: "Eduardo Navarro Echeverría",
   title: { es: "Agentic QA Engineer · Automatización de pruebas · Full Stack Developer", en: "Agentic QA Engineer · Test Automation · Full Stack Developer" },
   tagline: { es: "Construyo agentes de IA que hacen el trabajo de QA: verifican que el código cumpla lo que se pidió, ejecutan las pruebas y reportan los bugs en Jira.", en: "I build AI agents that do the QA work: they check that the code meets what was requested, run the tests and file the bugs in Jira." },
   email: "edudevcol@gmail.com",

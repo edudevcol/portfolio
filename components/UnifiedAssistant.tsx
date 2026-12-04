@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import { Icons } from '../constants';
 import { ChatMessage } from '../types';
-import Avatar, { type AvatarStatus } from './Avatar';
+import type { AvatarStatus } from './Avatar';
 import { DEFAULT_AVATAR_ID, AVATARS } from './avatars.config';
 import { useAudioAnalyzer } from '../hooks/useAudioAnalyzer';
 import { useVoiceStream } from '../hooks/useVoiceStream';
@@ -10,6 +10,21 @@ import { sendMessageToGemini } from '../services/geminiService';
 import { logChatInteraction } from '../services/chatLogger';
 import { track } from '@vercel/analytics/react';
 import { EVENTO_INICIAR_LLAMADA } from '../services/llamadaAvatar';
+
+// La librería 3D y el modelo pesan mucho: se piden cuando la página ya cargó, para no frenar el primer pintado.
+const Avatar = React.lazy(() => import('./Avatar'));
+
+function usePaginaLista(): boolean {
+  const [lista, setLista] = useState(false);
+  useEffect(() => {
+    let espera: ReturnType<typeof setTimeout>;
+    const marcar = () => { espera = setTimeout(() => setLista(true), 1200); };
+    if (document.readyState === 'complete') marcar();
+    else window.addEventListener('load', marcar, { once: true });
+    return () => { window.removeEventListener('load', marcar); clearTimeout(espera); };
+  }, []);
+  return lista;
+}
 
 /** ¿Pantalla de celular? Reactivo, para renderizar UN solo avatar (dos lienzos WebGL a la vez pesan mucho en el móvil). */
 function useEsMovil(): boolean {
@@ -39,6 +54,7 @@ const ASIST = {
 
 const UnifiedAssistant: React.FC = () => {
   const esMovil = useEsMovil();
+  const paginaLista = usePaginaLista();
   const { t, language } = useLanguage();
   const avatarTranslations = t('avatar');
   
@@ -435,26 +451,34 @@ const UnifiedAssistant: React.FC = () => {
           // Celular: el lienzo mide EXACTAMENTE la burbuja y la cámara se acerca a la cara. Antes se movía un lienzo de
           // 200x220 con CSS y la cara salía corrida; resolverlo dentro de la escena 3D no depende del tamaño de pantalla.
           <div className="relative w-[84px] h-[84px] rounded-full overflow-hidden border-2 border-primary-500/60 bg-slate-800 shadow-xl shadow-black/40">
-            <Avatar
-              avatarId={selectedAvatar}
-              volume={volume}
-              mouthShape={mouthShape}
-              status={avatarStatus}
-              width={84}
-              height={84}
-              encuadre={{ y: -0.7, escala: 1.15 }}
-            />
+            {paginaLista && (
+              <React.Suspense fallback={null}>
+                <Avatar
+                  avatarId={selectedAvatar}
+                  volume={volume}
+                  mouthShape={mouthShape}
+                  status={avatarStatus}
+                  width={84}
+                  height={84}
+                  encuadre={{ y: -0.7, escala: 1.15 }}
+                />
+              </React.Suspense>
+            )}
           </div>
         ) : (
           <div className="relative w-[200px] h-[220px]">
-            <Avatar
-              avatarId={selectedAvatar}
-              volume={volume}
-              mouthShape={mouthShape}
-              status={avatarStatus}
-              width={200}
-              height={220}
-            />
+            {paginaLista && (
+              <React.Suspense fallback={null}>
+                <Avatar
+                  avatarId={selectedAvatar}
+                  volume={volume}
+                  mouthShape={mouthShape}
+                  status={avatarStatus}
+                  width={200}
+                  height={220}
+                />
+              </React.Suspense>
+            )}
           </div>
         )}
 

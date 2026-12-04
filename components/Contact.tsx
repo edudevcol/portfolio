@@ -37,7 +37,7 @@ const Contact: React.FC = () => {
           </div>
 
           <div className="mt-8 pt-8 border-t border-slate-800 text-slate-500 text-sm flex flex-col sm:flex-row items-center justify-center gap-x-4 gap-y-2">
-            <span>&copy; {new Date().getFullYear()} {PROFILE.name}. {contactTranslations.rights}</span>
+            <span>&copy; {new Date().getFullYear()} {PROFILE.fullName}. {contactTranslations.rights}</span>
             <span className="hidden sm:inline text-slate-700" aria-hidden="true">·</span>
             <a href={`/privacidad.html?lang=${language}`} className="underline underline-offset-2 hover:text-slate-300">{contactTranslations.privacy}</a>
           </div>

@@ -32,14 +32,14 @@ const Hero: React.FC = () => {
             <div className="w-32 h-32 md:w-40 md:h-40 rounded-full p-1 bg-gradient-to-r from-primary-500 to-purple-600 mx-auto shadow-2xl">
                 <img 
                     src={PROFILE.photoUrl} 
-                    alt={`${PROFILE.name}, Agentic QA Engineer`} width={160} height={160} decoding="async" 
+                    alt={`${PROFILE.fullName}, Agentic QA Engineer en Cartagena`} width={160} height={160} decoding="async" 
                     className="w-full h-full rounded-full object-cover border-4 border-slate-900"
                 />
             </div>
         </div>
 
-        <h1 className="text-5xl md:text-7xl font-extrabold text-white mb-4 leading-tight">
-          {heroTranslations.greeting} <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-400 to-purple-500">{PROFILE.name}</span>
+        <h1 className="text-4xl md:text-6xl font-extrabold text-white mb-4 leading-tight">
+          {heroTranslations.greeting} <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-400 to-purple-500">{PROFILE.fullName}</span>
         </h1>
         
         <h2 className="text-2xl md:text-3xl font-bold text-slate-300 mb-5">

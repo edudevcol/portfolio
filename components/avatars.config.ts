@@ -1,5 +1,4 @@
 import React from 'react';
-import { useGLTF } from '@react-three/drei';
 import { type AvatarStatus } from './avatars/NovaAvatar';
 
 export type { AvatarStatus };
@@ -74,10 +73,3 @@ export const AVATARS: AvatarEntry[] = [
 ];
 
 export const DEFAULT_AVATAR_ID = AVATARS[0].id;
-
-// Precargar todos los GLBs al arrancar el módulo, antes de que React monte cualquier componente
-AVATARS.forEach(a => {
-  if (a.glbPath) {
-    try { useGLTF.preload(a.glbPath); } catch (_) { /* modelo aún no disponible */ }
-  }
-});

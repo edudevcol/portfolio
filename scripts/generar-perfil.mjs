@@ -121,8 +121,8 @@ writeFileSync('public/llms.txt', llms);
 
 // ---------- index.html: JSON-LD + bloque estático ----------
 const persona = {
-  '@type': 'Person', '@id': URL + '#eduardo', name: P.nombre, alternateName: P.nombreCompleto, url: URL,
-  image: URL + 'og-image.jpg', jobTitle: t(P.experiencia[0].cargo, 'en'), description: t(P.posicionamiento, 'es'),
+  '@type': 'Person', '@id': URL + '#eduardo', name: P.nombreCompleto, alternateName: P.nombre, url: URL,
+  image: URL + 'foto-portfolio.jpg', jobTitle: t(P.experiencia[0].cargo, 'en'), description: t(P.posicionamiento, 'es'),
   email: 'mailto:' + P.contacto.email,
   address: { '@type': 'PostalAddress', addressLocality: P.ubicacion.ciudad, addressCountry: P.ubicacion.codigoPais },
   worksFor: { '@type': 'Organization', name: P.experiencia[0].empresa },
@@ -135,8 +135,9 @@ const grafo = {
   '@context': 'https://schema.org',
   '@graph': [
     persona,
+    { '@type': 'ProfilePage', '@id': URL + '#pagina', url: URL, name: `${P.nombreCompleto} · Perfil profesional`, inLanguage: 'es', isPartOf: { '@id': URL + '#sitio' }, mainEntity: { '@id': URL + '#eduardo' } },
     { '@type': 'WebAPI', '@id': URL + '#mcp', name: `${P.nombre} · MCP server (profile, read-only)`, url: P.contacto.mcp, documentation: URL + '#mcp', description: 'Model Context Protocol server exposing the professional profile: experience, skills, projects, education, availability and job-fit evaluation.', provider: { '@id': URL + '#eduardo' } },
-    { '@type': 'WebSite', '@id': URL + '#sitio', url: URL, name: `${P.nombre} · Portafolio`, inLanguage: 'es', author: { '@id': URL + '#eduardo' } },
+    { '@type': 'WebSite', '@id': URL + '#sitio', url: URL, name: `${P.nombreCompleto} · Portafolio`, inLanguage: 'es', author: { '@id': URL + '#eduardo' } },
     ...P.proyectos.map((p) => ({
       '@type': 'CreativeWork', name: t(p.nombre, 'es'), description: t(p.resumen, 'es'),
       author: { '@id': URL + '#eduardo' }, keywords: (p.stack || []).join(', '),
